@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Just for you 🤍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #fff1f5, #eef2ff);
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      width: 90%;
+      max-width: 720px;
+      padding: 35px 25px 45px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    /* Gift */
+    .gift {
+      font-size: 90px;
+      cursor: pointer;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .tap {
+      margin-top: 10px;
+      font-size: 18px;
+      color: #6b7280;
+    }
+
+    /* Hidden content */
+    .content {
+      display: none;
+      margin-top: 20px;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+
+    /* Hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp 4s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="gift" id="gift">🎁</div>
+    <div class="tap">Tap the gift</div>
+
+    <div class="content" id="content">
+      <h1>Hey beautiful Pinj 🤍</h1>
+
+      <p>I hope you’ve reached your college safely.</p>
+      <p>Please take care of your tummy and keep water with you all the time to avoid dehydration.</p>
+      <p>Keep smiling and shining ✨</p>
+
+      <p style="margin-top:18px;font-weight:600;">— Pinj</p>
+    </div>
+  </div>
+
+  <script>
+    const gift = document.getElementById("gift");
+    const content = document.getElementById("content");
+
+    gift.addEventListener("click", () => {
+      gift.style.display = "none";
+      document.querySelector(".tap").style.display = "none";
+      content.style.display = "block";
+      startHearts();
+    });
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = ["💖","💕","💞","❤️","💘"][Math.floor(Math.random()*5)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random()*2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }, 250);
+    }
+  </script>
+
+</body>
+</html>
